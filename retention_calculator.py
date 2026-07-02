@@ -27,7 +27,14 @@ class RetentionCalculator:
         # grade filtering (when applicable)
         if self.config.gradefilter is not None:
             eligible = eligible[eligible["GRADE_LEVEL"] == self.config.gradefilter]
-            eligible = eligible[eligible["SCHOOL_NAME"] != "Loomis Longwood K-12"]
+            # eligible = eligible[eligible["SCHOOL_NAME"] != "Loomis Longwood K-12"]
+
+            # TEST
+            eligible = eligible[
+                (eligible["SCHOOL_NAME"] != "Loomis Longwood K-12") | 
+                (eligible["SCHOOL_NAME"] == "Loomis Longwood K-12")
+            ]
+
 
         # get student ID and school name
         self.eligible_entries = set(zip(eligible['STUDENT_ID'], eligible['SCHOOL_NAME']))

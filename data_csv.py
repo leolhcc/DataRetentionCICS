@@ -87,9 +87,11 @@ class DataCSV:
         # if toggle on, Loomis is K-2 so high grade should be 2
         if self.loomistoggle:
             self.df.loc[self.df["SCHOOL_NAME"] == "Loomis", "HIGH_GRADE"] = 2
+            self.df.loc[self.df["SCHOOL_NAME"] == "Longwood ES", "LOW_GRADE"] = 3
         # if toggle off, Loomis is K-3 so high grade should be 3
         else:
             self.df.loc[self.df["SCHOOL_NAME"] == "Loomis", "HIGH_GRADE"] = 3
+            self.df.loc[self.df["SCHOOL_NAME"] == "Longwood ES", "LOW_GRADE"] = 4
 
         # create a combined Loomis Longwood K-12 entry
         new_entries = self.df[self.df["SCHOOL_NAME"].str.contains("Longwood|Loomis", na=False)].copy()

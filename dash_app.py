@@ -26,7 +26,11 @@ baseyear = int(input("Enter the base year (2025 for SY24-25): "))
 numyears = int(input("Enter the number of years forward: "))
 loomistoggle = input("Loomis K-2, Longwood 3-8? (y/n) Otherwise Loomis K-3, Longwood 4-8: ").lower() == 'y'
 
-config = ParameterConfig(baseyear, numyears, loomistoggle, gradefilter=None)
+# TEST
+gradeinput = input("Enter the grade level (e.g., 0, 1, 2, 3, etc.): ") # enter grade level 
+gradefilter = int(gradeinput) if gradeinput.strip() else None 
+
+config = ParameterConfig(baseyear, numyears, loomistoggle, gradefilter)
 calculator = RetentionCalculator(df, config)
 
 app = dash.Dash(__name__)
@@ -53,7 +57,11 @@ def update_graph(click_data, back_clicks, current_view):
         return calculator.graph(), {"display": "none"}, "overview"
 
     if triggered == "retention-graph" and click_data and current_view == "overview":
-        school_name = click_data["points"][0]["customdata"][0]
+        #TEST
+        point_data = click_data["points"][0]["customdata"]
+        school_name = point_data[0] if isinstance(point_data, list) else point_data
+
+        #school_name = click_data["points"][0]["customdata"][0]
         fig = calculator.school_drilldown(school_name)
         return fig, {"display": "inline-block"}, "drilldown"
 

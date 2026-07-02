@@ -53,7 +53,7 @@ def update_graph(click_data, back_clicks, current_view):
         return calculator.graph(), {"display": "none"}, "overview"
 
     if triggered == "retention-graph" and click_data and current_view == "overview":
-        school_name = click_data["points"][0]["customdata"]
+        school_name = click_data["points"][0]["customdata"][0]
         fig = calculator.school_drilldown(school_name)
         return fig, {"display": "inline-block"}, "drilldown"
 

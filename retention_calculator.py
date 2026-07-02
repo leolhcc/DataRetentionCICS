@@ -237,22 +237,22 @@ class RetentionCalculator:
                 hoverinfo='all',
             ))
 
-            fig.update_layout(
-            title = f"{school_name} - Retention by Grade from {baseyear} to {targetyear}",
-            title_xanchor='left',
-            xaxis=dict(
-                title='School Year',
-                range=[baseyear - 1, targetyear],
-                tickmode='array',
-                tickvals=x_vals
-            ),
-            yaxis=dict(
-                title='Retention Rate (%)',
-                range=[0, 100]
-            ),
-            width=1000,
-            height=600,
-            legend_title_text="Grade"
-            )
+        fig.update_layout(
+        title = f"{school_name} - Retention by Grade from {baseyear} to {targetyear}",
+        title_xanchor='left',
+        xaxis=dict(
+            title='School Year',
+            range=[baseyear - 1, targetyear],
+            tickmode='array',
+            tickvals=x_vals
+        ),
+        yaxis=dict(
+            title='Retention Rate (%)',
+            range=[0, 100]
+        ),
+        width=1000,
+        height=600,
+        legend_title_text="Grade"
+        )
 
         return fig

@@ -20,6 +20,7 @@ class RetentionCalculator:
           & (self.df["ENTRY_DATE"] <= self.config.base20th) # check that entry date <= Oct 1
           & (self.df["EXIT_DATE"] >= self.config.base20th) # check that exit date >= Oct 1
           & (self.df["GRADE_LEVEL"] < self.df["HIGH_GRADE"]) # check current grade level < high grade of the school (exclude graduates)
+          & (self.df["GRADE_LEVEL"] >= self.df["LOW_GRADE"]) # check current grade level >= low grade of the school (exclude students below the school's grade range)
         )
 
         eligible = self.df.loc[eligibility]
@@ -31,7 +32,6 @@ class RetentionCalculator:
             # to avoid duplicate lines for looomis/longwood
             if not hasattr(self, '_in_drilldown') or not self._in_drilldown:
                 eligible = eligible[eligible["SCHOOL_NAME"] != "Loomis Longwood K-12"]
-
 
         # get student ID and school name
         self.eligible_entries = set(zip(eligible['STUDENT_ID'], eligible['SCHOOL_NAME']))
@@ -168,18 +168,15 @@ class RetentionCalculator:
                 title='Retention Rate (%)',
                 range=[0, 100]
             ),
-            # title=f"Yearly Retention from {baseyear}-{targetyear}",
             width=1000,
             height=600,
             legend_title_text="Schools"
         )
 
         return fig
-        #fig.show()
-        #return self.retention_rates
 
     def school_drilldown(self, school_name):
-        self._in_drilldown = True #TEST
+        self._in_drilldown = True
         baseyear = self.config.baseyear
         targetyear = self.config.targetyear
         years = list(range(baseyear, targetyear))

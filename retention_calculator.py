@@ -27,13 +27,10 @@ class RetentionCalculator:
         # grade filtering (when applicable)
         if self.config.gradefilter is not None:
             eligible = eligible[eligible["GRADE_LEVEL"] == self.config.gradefilter]
-            # eligible = eligible[eligible["SCHOOL_NAME"] != "Loomis Longwood K-12"]
 
-            # TEST
-            eligible = eligible[
-                (eligible["SCHOOL_NAME"] != "Loomis Longwood K-12") | 
-                (eligible["SCHOOL_NAME"] == "Loomis Longwood K-12")
-            ]
+            # to avoid duplicate lines for looomis/longwood
+            if not hasattr(self, '_in_drilldown') or not self._in_drilldown:
+                eligible = eligible[eligible["SCHOOL_NAME"] != "Loomis Longwood K-12"]
 
 
         # get student ID and school name
@@ -182,6 +179,7 @@ class RetentionCalculator:
         #return self.retention_rates
 
     def school_drilldown(self, school_name):
+        self._in_drilldown = True #TEST
         baseyear = self.config.baseyear
         targetyear = self.config.targetyear
         years = list(range(baseyear, targetyear))
@@ -262,4 +260,5 @@ class RetentionCalculator:
         legend_title_text="Grade"
         )
 
+        self._in_drilldown = False
         return fig
